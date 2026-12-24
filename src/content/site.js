@@ -6,6 +6,7 @@ export const siteConfig = {
     'AI and software engineer in Amman, Jordan. Software engineer at Activepieces, founder of DineLink, Mawa3eed and VibeSafe, and Computer Engineering student at the German Jordanian University.',
 
   cv: '/talal-jaber-cv.pdf',
+  photo: { src: '/images/people/talal-jaber.webp', width: 496, height: 620, alt: 'Talal Jaber speaking on stage at Falling Walls' },
 
   contact: {
     email: 'talalhjaber@gmail.com',

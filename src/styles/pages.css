@@ -31,6 +31,12 @@
 .pg-h2 { font: 500 clamp(1.25rem, 1.8vw, 1.5rem)/1.25 var(--display); letter-spacing: -.02em; text-wrap: balance; }
 
 .pg-head { display: grid; gap: 14px; padding-bottom: 36px; }
+.pg-photo { width: 200px; height: auto; border-radius: 6px; }
+@media (min-width: 701px) {
+  /* the photo stands on the right, beside all the text of the page head */
+  .pg-head:has(.pg-photo) { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto 1fr; column-gap: 40px; align-items: start; }
+  .pg-photo { grid-column: 2; grid-row: 1 / -1; width: clamp(200px, 20vw, 248px); }
+}
 
 /* ---- ruled sections ---------------------------------------------------- */
 .pg-block { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid var(--line); }

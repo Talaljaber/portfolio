@@ -45,7 +45,7 @@ for (const path of paths) {
   if (problems.length) throw new Error(`${path}: ${problems.join('; ')}`)
 }
 if (!readFileSync(file('404.html'), 'utf8').includes('content="noindex"')) throw new Error('404.html lacks noindex')
-for (const asset of [siteConfig.seo.image, siteConfig.cv]) {
+for (const asset of [siteConfig.seo.image, siteConfig.photo.src, siteConfig.cv]) {
   if (!existsSync(file(asset))) throw new Error(`${asset} is linked but missing from public/`)
 }
 

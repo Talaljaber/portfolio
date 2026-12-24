@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { aboutIntro, aboutParagraphs, workingSteps } from '../../content/about.js'
 import { education, experience } from '../../content/experience.js'
+import { siteConfig } from '../../content/site.js'
 import { languages, skillGroups } from '../../content/skills.js'
 import ContactBlock from './ContactBlock.jsx'
 import { Block, CvButton, ExternalLink, PageHead, Tick } from './parts.jsx'
@@ -11,6 +12,7 @@ export default function AboutPage() {
       <PageHead label="About" title="I’m Talal Jaber, an AI and software engineer in Amman, Jordan.">
         <p className="pg-lede">{aboutIntro}</p>
         <CvButton />
+        <img className="pg-photo" {...siteConfig.photo} />
       </PageHead>
 
       <Block id="bio" label="In short">

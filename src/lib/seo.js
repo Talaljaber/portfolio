@@ -99,6 +99,7 @@ const person = {
   '@id': PERSON_ID,
   name: 'Talal Jaber',
   url: `${SITE_URL}/`,
+  image: `${SITE_URL}${siteConfig.photo.src}`,
   jobTitle: ['AI Engineer', 'Software Engineer'],
   description: PAGES['/'].description,
   email: siteConfig.contact.email,
