@@ -1,88 +1,86 @@
-// Experience, education and headline figures.
-// Transcribed verbatim from the CV (talal_jaber_cv_plain_text_with_links.txt).
+// Roles from the CV. `summary` is the one-line version for the home page, `points` the full one.
+// The 50K+ users and 770 integrations are Activepieces' own figures, supplied by the owner.
 
 export const experience = [
   {
-    id: 'dinelink',
-    role: 'Founder & CTO',
-    org: 'DineLink',
-    period: 'Feb 2025 – Present',
-    link: 'https://dinelink.org/',
+    id: 'activepieces',
+    org: 'Activepieces',
+    role: 'Software Engineer, part-time, remote',
+    period: 'Sep 2026 – now',
+    link: 'https://www.activepieces.com/',
+    summary: 'I build AI actions for an open-source automation platform: 50K+ users a day, 770 integrations.',
+    context:
+      'An open-source AI automation platform from San Francisco, backed by Y Combinator. The company has 25K+ GitHub stars, 770 integrations and 50K+ users a day.',
     points: [
-      'Founded and led the development of DineLink, an AI-powered restaurant management platform designed to help restaurants improve operations, decision-making, and efficiency.',
-      'Conducted customer discovery interviews with 15+ local restaurant owners to validate real business pain points and define the platform’s core features.',
-      'Designed the product roadmap, system architecture, and early prototype, leading the full lifecycle from market validation to technical execution.',
-      'Built and presented the prototype that won 1st place at Falling Walls Jordan 2025 among 50+ competing innovators.',
-      'Represented Jordan at the Falling Walls Global Finals in Berlin, selected among the Top 100 global innovators from 2,700+ applicants worldwide.',
+      'Build AI actions that let workflows and AI agents call LLMs and third-party apps. The same actions are also available through MCP.',
+      'Design structured output schemas, so each step returns typed data that later steps can rely on.',
     ],
   },
   {
-    id: 'falling-walls',
-    role: 'Ambassador – Jordan',
-    org: 'Falling Walls Foundation',
-    period: 'Apr 2026 – Present',
-    link: null,
+    id: 'alfredo',
+    org: 'Alfredo EdTech',
+    role: 'Software Engineering Intern',
+    period: 'Aug 2026 – now',
+    summary: 'I built an AI agent that plans each day’s social-media post.',
     points: [
-      'Invited to speak during the Amman and Ramallah events, sharing personal experience as a previous Falling Walls winner and global finalist.',
-      'Mentoring participants during the program by providing guidance on pitching, idea development, and innovation presentation.',
+      'Built an AI agent that plans each day’s social-media post from available material, key dates and upcoming exams, and generates an image when none exists.',
+      'Built an in-house automation tool that runs internal company processes, including marketing workflows.',
+    ],
+  },
+  {
+    id: 'dinelink',
+    org: 'DineLink',
+    role: 'Founder & CTO',
+    period: 'Feb 2025 – now',
+    project: 'dinelink',
+    summary: 'An AI-powered restaurant platform that I founded and lead.',
+    points: [
+      'Founded and lead the engineering of an AI-powered restaurant management platform, validated through interviews with 15+ restaurant owners.',
+      'Designed the architecture, roadmap and prototype that won Falling Walls Lab Jordan 2025. The company is in Phase Two of the DITECH Incubation Hub.',
+    ],
+  },
+  {
+    id: 'mawa3eed',
+    org: 'Mawa3eed',
+    role: 'Founder',
+    period: 'Aug 2026 – now',
+    project: 'mawa3eed',
+    summary: 'Bookings for barbershops in Palestine, piloted with 4 salons.',
+    points: [
+      'Founded a booking and appointment platform for barbershops in Palestine, piloted with 4 salons in daily operation.',
     ],
   },
   {
     id: 'freelance',
-    role: 'Freelance Full-Stack Developer',
-    org: 'Self-employed',
-    period: 'Feb 2025 – Present',
-    link: null,
+    org: 'Freelance',
+    role: 'Full-Stack Developer',
+    period: 'Feb 2025 – now',
+    summary: '9+ production web apps for clients. I still support MedModelle in production.',
     points: [
-      'Delivered 9+ full-stack web applications for small business clients, translating unclear business requirements into production-ready systems with responsive interfaces, backend APIs, databases, and deployment workflows.',
-      'Designed project architectures, database schemas, API flows, admin dashboards, and authentication/user-management logic based on each client’s operational needs.',
-      'Managed the full delivery lifecycle from discovery calls, UI planning, and feature scoping to implementation, testing, deployment, client handover, and post-launch iteration.',
-      'Built and deployed client platforms using React, Next.js, Node.js, NestJS, PostgreSQL, Supabase, Tailwind CSS, Netlify, AWS, and GitHub-based workflows.',
+      'Delivered 9+ production web applications for business clients, from requirements and architecture to database, APIs, admin dashboards, authentication and deployment.',
+      'Built with Next.js, NestJS, PostgreSQL, Supabase and AWS.',
     ],
   },
   {
     id: 'gdg-amman',
-    role: 'Technical Director',
     org: 'GDG Amman',
-    period: 'Aug 2025 – Present',
-    link: null,
+    role: 'Technical Lead',
+    period: 'Aug 2025 – now',
+    summary: 'Workshops and hackathons for 3,000+ developers.',
     points: [
-      'Co-organizing technical workshops and hackathons for a community of 3,000+ members in the Amman tech ecosystem.',
-      'Engaging in community-driven projects to promote modern web and AI technologies.',
+      'Co-organize workshops and hackathons on web and AI technologies for a community of 3,000+ developers.',
+      'Built a live game for GDG events, run by the hosts through a private code.',
     ],
   },
   {
-    id: 'agentx',
-    role: 'Software Engineer',
-    org: 'AgentX',
-    period: 'Nov 2025 – Feb 2026',
-    link: 'https://www.agx-ai.com/',
-    points: [
-      'Built the official website for a Jordan-based startup using React.js and Tailwind CSS.',
-      'Delivered a responsive, production-ready UI aligned with business requirements.',
-    ],
-  },
-  {
-    id: 'tedx-tabarbour',
-    role: 'Front-End Developer',
-    org: 'TEDx Tabarbour',
+    id: 'tedx',
+    org: 'TEDx Tabarbour and TEDxGJU',
+    role: 'Full-Stack Developer',
     period: 'Sep 2025 – Feb 2026',
-    // Site is down; the role stays, the dead link goes.
-    link: null,
+    summary: 'An event platform and a ticketing system.',
     points: [
-      'Building the official event platform using React and CSS to serve an expected audience of 500+ attendees.',
-      'Implemented automated CI/CD pipelines using GitHub Actions, reducing manual deployment time by 10 minutes per build.',
-    ],
-  },
-  {
-    id: 'tedx-gju',
-    role: 'Full-Stack Developer & Technical Support',
-    org: 'TEDxGJU',
-    period: 'Nov 2025 (two weeks)',
-    link: null,
-    points: [
-      'Developed a custom ticketing system that successfully processed more than 150 registrations in a high-traffic environment.',
-      'Provided real-time technical troubleshooting for check-in systems, ensuring zero delays during the event entry phase.',
+      'Built the TEDx Tabarbour event platform for 500+ expected attendees. Its GitHub Actions pipeline cut about 10 minutes of manual work per deployment.',
+      'Built the TEDxGJU ticketing system, which processed 150+ registrations, and ran live check-in support with no entry delays.',
     ],
   },
 ]
@@ -90,12 +88,5 @@ export const experience = [
 export const education = {
   degree: 'B.Sc. Computer Engineering',
   institution: 'German Jordanian University (GJU)',
-  period: '2023 – Present',
-  note: 'Actively involved in innovation, entrepreneurship, and national competitions.',
+  period: '2023 – now',
 }
-
-export const highlights = [
-  { value: 'Top 100', label: 'Global Innovator', sub: 'Falling Walls, Berlin · 2,700+ applicants' },
-  { value: '1st', label: 'Falling Walls Jordan', sub: 'Among 50+ national innovators' },
-  { value: '9+', label: 'Freelance Projects', sub: 'Delivered within 4-week deadlines' },
-]

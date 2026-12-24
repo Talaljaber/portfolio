@@ -1,0 +1,250 @@
+/* The home page story. A pinned scene with the text of each step standing in the same place in front of it:
+   on the left, or on top when stacked. The scene and the texts follow the scroll position (useStoryScene.js).
+     --head, --foot  bands kept free for the site header and the step rail
+     --len           how far the page scrolls per step */
+.home { position: relative; overflow: clip; }
+.story {
+  --head: 72px;
+  --foot: 104px;
+  --len: 67svh;
+  --stacked: 0;
+  position: relative; isolation: isolate;
+  margin-bottom: -12svh;                /* the sections start in the band the step rail leaves free */
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  color: var(--ink);
+}
+/* above the scene's own ground where the two overlap */
+.story + * { position: relative; z-index: 1; }
+/* Where the scene starts in the stacked layout; set per step, registered so that it can slide. */
+@property --cut { syntax: "<length>"; inherits: true; initial-value: 420px; }
+.story > * { grid-area: 1 / 1; }
+.story .stage, .story .rail-pin { position: sticky; top: 0; height: 100svh; }
+
+/* ---- the pinned scene -------------------------------------------------- */
+.story .stage { z-index: 0; pointer-events: none; background: radial-gradient(90% 70% at 72% 45%, var(--glow) 0%, transparent 70%); }
+.story .gl, .story .fx { position: absolute; inset: 0; }
+.story .gl { opacity: 0; transition: opacity .8s; }
+.story[data-scene="live"] .gl { opacity: 1; }
+.story .gl canvas { display: block; width: 100%; height: 100%; }
+/* covers the scene under the text column; far cheaper than masking a canvas that changes every frame */
+.story .gl::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 38%, transparent 46%); }
+.story .fx { overflow: hidden; pointer-events: none; }
+.story .safe { position: absolute; left: 41%; right: 1%; top: 13%; bottom: 20%; pointer-events: none; }
+.story .sketch { width: 100%; height: 100%; color: var(--dim); }
+.story .sketch g { transition: color .4s; }
+.story .sketch .on { color: var(--accent); }
+
+/* ---- the texts: each one stands still for three quarters of its step ---- */
+.story .flow { --col: calc(100svh - var(--head) - var(--foot)); position: relative; z-index: 2; padding: var(--head) 0 calc(100svh - var(--head)); pointer-events: none; }
+.story .step { height: calc(var(--len) * .76 + var(--col)); margin-bottom: calc(var(--len) * .24 - var(--col)); scroll-margin-top: calc(var(--head) - var(--len) * .3); }
+.story .top { --len: 60svh; }
+.story .step:last-child { --len: 84svh; height: calc(var(--len) + var(--col)); margin-bottom: calc(-1 * var(--col)); }
+.story .step-in {
+  position: sticky; top: var(--head); min-height: var(--col);
+  margin-left: var(--gutter); width: min(31rem, 35vw);
+  display: flex; flex-direction: column; justify-content: center; gap: 16px;
+}
+.story .step + .step .step-in { opacity: 0; }
+.story .step-in.shown > * { pointer-events: auto; }
+.story .top .step-in { width: min(33rem, 36vw); }
+
+.story .eyebrow { font: 500 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.story h1 { font: 500 clamp(1.9rem, 3vw, 2.9rem)/1.05 var(--display); letter-spacing: -.032em; text-wrap: balance; }
+.story .lede b { color: var(--ink); font-weight: 500; }
+.story .lede { color: var(--dim); max-width: 31em; font-size: clamp(.9rem, 1.02vw, 1rem); line-height: 1.5; text-wrap: pretty; }
+.story .hint { font: 500 10px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 10px; }
+.story .hint a { margin-left: auto; color: var(--ink); text-decoration-color: var(--dim); text-underline-offset: 4px; }
+.story .hint a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.story .hint::before { content: ""; width: 1px; height: 20px; background: var(--accent); animation: story-drop 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes story-drop { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+.story h2 { font: 500 clamp(1.7rem, 2.7vw, 2.9rem)/1.06 var(--display); letter-spacing: -.032em; text-wrap: balance; }
+.story .body { color: var(--dim); font-size: clamp(1rem, 1.15vw, 1.12rem); line-height: 1.5; text-wrap: pretty; }
+.story .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 6px; border-top: 1px solid var(--line); }
+.story .stats li { padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+.story .stats b { font: 500 clamp(1.25rem, 1.9vw, 1.9rem)/1.1 var(--display); letter-spacing: -.025em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.story .stats span { font: 400 11px/1.5 var(--mono); color: var(--dim); }
+.story .stats a { color: var(--ink); text-decoration-color: var(--dim); text-underline-offset: 3px; }
+.story .sep { font-style: normal; }
+.story .stats a:hover { color: var(--accent); text-decoration-color: currentColor; }
+
+/* ---- the example request ------------------------------------------------ */
+.story .console { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.story .console-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 9px 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.story .console-label { font: 500 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.story .pause { position: relative; width: 24px; height: 24px; display: grid; place-items: center; margin: -5px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dim); cursor: pointer; }
+.story .pause::after { content: ""; position: absolute; inset: -10px; }
+.story .pause:hover { color: var(--ink); }
+.story .pause svg { width: 9px; height: 9px; fill: currentColor; }
+.story .chips { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; }
+.story .chips button {
+  font: 500 11.5px/1 var(--display); color: var(--dim); white-space: nowrap;
+  background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 8px; cursor: pointer;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+.story .chips button:hover { color: var(--ink); }
+.story .chips button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.story .req { min-height: 72px; padding: 11px 14px 10px; }
+.story .words { font: 400 1.02rem/1.5 var(--display); display: flex; flex-wrap: wrap; gap: 0 .34em; align-content: flex-start; }
+.story .words[lang="ar"], .story .tok[dir="rtl"] { font-family: var(--arabic); }
+.story .words span { transition: opacity .25s; }
+.story .words .gone { opacity: .25; }
+.story .gloss { margin-top: 1px; font: 400 12px/1.5 var(--display); color: var(--dim); }
+.story .log { border-top: 1px solid var(--line); padding: 8px 14px 10px; display: grid; gap: 2px; min-height: 129px; align-content: start; }
+.story .log li { display: grid; grid-template-columns: 5.6em 1fr; gap: 10px; font: 400 12px/1.5 var(--mono); transition: opacity .25s, transform .25s; }
+.story[data-scene="live"] .log li:not(.on) { opacity: 0; transform: translateY(3px); }
+.story .log span { color: var(--dim); }
+.story .log b { font-weight: 500; }
+.story .log li[data-state="good"] b { color: var(--accent); }
+
+/* ---- labels that follow the scene -------------------------------------- */
+.story .fx > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.story .tok { font: 400 1.02rem/1.5 var(--display); color: var(--ink); white-space: nowrap; transform-origin: 0 50%; text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+[data-light="1"] .story .tok { text-shadow: none; }
+.story .cap, .story .dept { width: 0; display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.story .cap b { font: 500 10px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.story .cap span { font: 400 10px/1.4 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+.story .cap em { font-style: normal; transition: color .25s; }
+.story .fx.wide .cap span { display: none; }
+.story .cap em.on, .story .cap span > em:only-of-type { color: var(--accent); }
+.story .dept { font: 400 10px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.story .card {
+  display: flex; flex-direction: column; gap: 2px; min-width: 12.5rem; max-width: 17rem;
+  padding: 10px 14px 11px; border-left: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.story .card.on { opacity: 1; }
+.story .card i { font: 500 10px/1.5 var(--mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.story .card b { font: 500 1.15rem/1.2 var(--display); letter-spacing: -.02em; }
+.story .card span { font: 400 11px/1.45 var(--mono); color: var(--dim); }
+.story .card[data-state="hold"] { border-color: var(--ink); }
+.story .card[data-state="hold"] i { color: var(--ink); }
+
+/* ---- the six steps ----------------------------------------------------- */
+.story .rail-pin { z-index: 4; pointer-events: none; }
+.story .rail {
+  list-style: none; margin: 0; padding: 0; pointer-events: auto;
+  position: absolute; left: var(--gutter); right: var(--gutter); bottom: 18px;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 10px;
+}
+/* A fade under the steps, so chapter text rises out from behind them. */
+.story .rail::before { content: ""; position: absolute; z-index: -1; inset: -46px calc(-1 * var(--gutter)) -18px; background: linear-gradient(transparent, var(--bg) 46px); pointer-events: none; }
+.story .rail li { border-top: 1px solid var(--line); color: var(--dim); padding-top: 10px; transition: color .3s, border-color .3s; }
+.story .rail a { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-content: start; color: inherit; text-decoration: none; }
+.story .rail li:hover { color: var(--ink); }
+.story .rail i { font: 500 10px/1.7 var(--mono); font-style: normal; grid-row: 1 / span 2; }
+.story .rail b { font: 500 clamp(.82rem, 1vw, .98rem)/1.25 var(--display); letter-spacing: -.015em; }
+.story .rail span { font: 400 10.5px/1.4 var(--mono); letter-spacing: .01em; }
+.story .rail li.done { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.story .rail li.done span { color: var(--dim); }
+.story .rail li.on { color: var(--ink); border-top: 2px solid var(--accent); padding-top: 9px; }
+.story .rail li.on i, .story .rail li.on b { color: var(--accent); }
+
+/* ---- the thread: the point's way from the scene down the page ------------ */
+.thread { position: absolute; inset: 0; z-index: 11; pointer-events: none; opacity: 0; }
+.thread svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; fill: none; }
+.thread-track { stroke: var(--line); }
+.thread-drawn { stroke: var(--accent); stroke-width: 1.5; }
+.thread-lane { position: absolute; left: -1px; top: 0; width: 1.5px; background: var(--line); }
+.thread-lane div { height: 100%; background: var(--accent); transform: scaleY(0); transform-origin: top; }
+.thread-nodes i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border: 1px solid var(--dim); border-radius: 50%; background: var(--bg); transition: background-color .3s, border-color .3s; }
+.thread-nodes i::after { content: ""; position: absolute; left: 9px; top: 2.5px; width: var(--reach); height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.thread-nodes .on { background: var(--accent); border-color: var(--accent); }
+.thread-nodes .on::after { transform: scaleX(1); }
+.thread-dot { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #fff 0 5%, var(--accent) 9%, color-mix(in srgb, var(--accent) 45%, transparent) 20%, color-mix(in srgb, var(--accent) 14%, transparent) 42%, transparent 68%); }
+[data-light="1"] .thread-dot { background: radial-gradient(circle, var(--accent) 0 12%, color-mix(in srgb, var(--accent) 22%, transparent) 26%, transparent 60%); }
+
+/* ---- narrow two-column windows and short laptops ------------------------ */
+@media (max-width: 900px) {
+  .story .step-in, .story .top .step-in { width: 41vw; }
+  .story .safe { left: 48%; }
+  .story .gl::after { background: linear-gradient(90deg, var(--bg) 44%, transparent 51%); }
+}
+@media (max-height: 760px) {
+  .story { --foot: 90px; }
+  .story .step-in { gap: 13px; }
+  .story .hint { display: none; }
+  .story .rail { bottom: 12px; }
+}
+@media (max-height: 680px), (max-width: 1100px) {
+  .story { --foot: 62px; }
+  .story .rail span { display: none; }
+}
+@media (max-height: 600px) {
+  .story .step-in { gap: 10px; }
+  .story .log { display: none; }
+}
+
+/* ---- phones and portrait tablets: text on top, scene below -------------- */
+@media (max-width: 1100px) and (orientation: portrait), (max-width: 559px) {
+  .story { --stacked: 1; --foot: 56px; --head: 60px; --len: 52svh; transition: --cut .6s cubic-bezier(.4, 0, .2, 1); }
+  .story .top { --len: 48svh; }
+  .story .step:last-child { --len: 68svh; }
+  .story .step-in, .story .top .step-in { margin-inline: var(--gutter); width: auto; max-width: 40rem; justify-content: flex-start; padding-top: 4px; }
+  .story .top .step-in { padding-top: clamp(8px, 2.4svh, 26px); }
+  .story .safe { left: 2%; right: 2%; top: var(--cut); bottom: calc(var(--foot) + 14px); }
+  .story .gl::after { background: linear-gradient(var(--bg) calc(var(--cut) - 40px), transparent calc(var(--cut) + 20px)); }
+  .story .sketch { width: 250%; max-width: none; transform: translateX(calc(20% - var(--at) * 100%)); transition: transform .5s cubic-bezier(.4, 0, .2, 1); }
+  .story .hint { display: none; }
+  .story .rail { bottom: 12px; }
+}
+@media (max-width: 599px) {
+  .story .step-in { gap: 9px; }
+  .story h1 { font-size: clamp(1.7rem, 7.6vw, 2rem); }
+  .story .lede span, .story .log { display: none; }
+  .story .req { min-height: 60px; padding: 8px 12px; }
+  .story .words, .story .tok { font-size: 1.05rem; line-height: 1.4; }
+  .story h2 { font-size: 1.5rem; }
+  .story .body { font-size: .95rem; line-height: 1.45; }
+  .story .stats li { padding-top: 9px; gap: 2px; }
+  .story .stats span { font-size: 12px; line-height: 1.4; }
+  .story .sep { display: none; }
+  .story .stats a { display: block; width: fit-content; padding: 7px 14px 9px 0; }
+  .story .eyebrow, .story .console-label { font-size: 11.5px; letter-spacing: .1em; }
+  .story .cap b, .story .dept { font-size: 11px; letter-spacing: .1em; }
+  /* the people: one row, swiped sideways, out to the edge of the box */
+  .story .chips { position: relative; flex-wrap: nowrap; gap: 6px; margin: 0 -10px 0 -14px; padding: 2px 32px 2px 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 14px calc(100% - 32px), transparent); }
+  .story .chips::-webkit-scrollbar { display: none; }
+  .story .chips button { flex: none; min-height: 40px; padding: 0 14px; font-size: 14px; }
+  .story .stats b { font-size: 1.2rem; }
+  .story .card { min-width: 10rem; max-width: 13rem; }
+  /* the gutter is 16px here, so the point stays small enough to miss the text */
+  .thread-dot { left: -9px; top: -9px; width: 18px; height: 18px; }
+  .thread-nodes i { left: -3px; top: -3px; width: 6px; height: 6px; }
+  .thread-nodes i::after { display: none; }
+}
+
+/* ---- phones held sideways: two columns, everything smaller -------------- */
+@media (max-height: 480px) and (min-width: 560px) {
+  .story { --foot: 40px; --head: 52px; margin-bottom: -2svh; }
+  .story .top .step-in { width: 46vw; }
+  .story .step-in { width: 43vw; gap: 7px; }
+  .story .safe { left: 51%; top: 15%; bottom: calc(var(--foot) + 12px); }
+  .story .gl::after { background: linear-gradient(90deg, var(--bg) 47%, transparent 54%); }
+  .story h1, .story h2 { font-size: 1.2rem; }
+  .story .lede { display: none; }
+  .story .body { font-size: .85rem; line-height: 1.4; }
+  .story .chips button { padding: 5px 8px; font-size: 11.5px; }
+  .story .req { min-height: 0; padding: 7px 12px; }
+  .story .words, .story .tok { font-size: .92rem; }
+  .story .stats li { padding-top: 6px; }
+  .story .stats b { font-size: 1.05rem; }
+  .story .card { min-width: 9rem; max-width: 12rem; padding: 7px 10px; }
+  .story .rail { bottom: 8px; }
+}
+
+/* ---- compact rail: bars, with only the current step named --------------- */
+@media (max-width: 599px), (max-height: 480px) {
+  .story .rail { display: flex; gap: 5px; align-items: flex-start; }
+  .story .rail li { flex: 1 1 0; min-width: 0; padding-top: 0; }
+  .story .rail a { display: block; min-height: 32px; padding-top: 7px; }
+  .story .rail i, .story .rail b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .story .rail li.on { flex: 0 0 auto; padding-top: 0; }
+  .story .rail li.on b { position: static; width: auto; height: auto; clip-path: none; font-size: .8rem; white-space: nowrap; }
+  .story .rail li.on a { padding-top: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story *, .story *::before, .story *::after { animation: none !important; transition: none !important; }
+}

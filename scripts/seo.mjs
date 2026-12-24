@@ -1,118 +1,119 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+// Runs after `react-router build`. Turns dist/client into the exact set of files Netlify should serve:
+// one flat .html file per route (so /about answers without a trailing slash), a real 404.html,
+// and sitemap.xml, robots.txt and llms.txt made from the site's own content.
+import { copyFileSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { OG_IMAGE, SITE_URL, allRoutes } from '../src/lib/seo.js'
+import { achievements } from '../src/content/achievements.js'
+import { experience } from '../src/content/experience.js'
 import { projects } from '../src/content/projects.js'
-
-/**
- * Post-build SEO pass.
- *
- * The app is client-rendered, so every route was being served the same
- * index.html — one title, one description, and a canonical hardcoded to the
- * homepage, which told search engines the project pages were duplicates of it.
- *
- * Social crawlers (LinkedIn, WhatsApp, Slack, X) do not run JavaScript, so
- * fixing the tags at runtime is not enough on its own: a shared project link
- * would still preview as the homepage. This writes a real HTML file per route
- * with the correct tags baked in. Netlify serves a matching static file before
- * it applies the SPA redirect, so these win, and React still hydrates on top.
- */
+import { siteConfig } from '../src/content/site.js'
+import { LAST_UPDATED, absoluteUrl, pageInfo, routePaths } from '../src/lib/seo.js'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const dist = join(root, 'dist')
+const out = join(root, process.env.BUILD_DIR ?? 'dist', 'client')
+const file = (...parts) => join(out, ...parts)
+const paths = routePaths()
+// Windows can hold a new file open for a moment, hence the retries.
+const remove = (path) => rmSync(path, { force: true, recursive: true, maxRetries: 10, retryDelay: 100 })
 
-const template = readFileSync(join(dist, 'index.html'), 'utf8')
-const routes = allRoutes()
+/* ------------------------------------------------------------- flat html files */
 
-const esc = (s) =>
-  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+for (const path of [...paths, '/404']) {
+  if (path === '/') continue
+  const folder = file(path)
+  copyFileSync(join(folder, 'index.html'), `${folder}.html`)
+  remove(join(folder, 'index.html'))
+  if (readdirSync(folder).length === 0) remove(folder)
+}
+remove(file('__spa-fallback.html'))
+// A copy of the stylesheet left over from prerendering; no page links to it.
+for (const name of readdirSync(file('assets'))) if (name.startsWith('server-build-')) remove(file('assets', name))
 
-/** Replace the content/href of one tag matched by an attribute selector. */
-function replaceAttr(html, matcher, attr, value) {
-  const re = new RegExp(`(<[^>]*${matcher}[^>]*\\s${attr}=")[^"]*(")`, 'i')
-  if (!re.test(html)) throw new Error(`SEO: no tag matching ${matcher}`)
-  return html.replace(re, `$1${esc(value)}$2`)
+/* ----------------------------------------------------- refuse to ship a bad page */
+
+for (const path of paths) {
+  const html = readFileSync(path === '/' ? file('index.html') : `${file(path)}.html`, 'utf8')
+  const problems = [
+    !html.includes(`<link rel="canonical" href="${absoluteUrl(path)}"/>`) && 'canonical is missing or wrong',
+    (html.match(/<title>/g) ?? []).length !== 1 && 'expected one <title>',
+    (html.match(/<h1[\s>]/g) ?? []).length !== 1 && 'expected one <h1>',
+    (html.match(/<main[\s>]/g) ?? []).length !== 1 && 'expected one <main>',
+    /name="robots" content="noindex"/.test(html) && 'has noindex',
+  ].filter(Boolean)
+  if (problems.length) throw new Error(`${path}: ${problems.join('; ')}`)
+}
+if (!readFileSync(file('404.html'), 'utf8').includes('content="noindex"')) throw new Error('404.html lacks noindex')
+for (const asset of [siteConfig.seo.image, siteConfig.cv]) {
+  if (!existsSync(file(asset))) throw new Error(`${asset} is linked but missing from public/`)
 }
 
-function projectJsonLd(project) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: project.title,
-    description: project.description,
-    url: `${SITE_URL}/projects/${project.id}`,
-    dateCreated: project.year,
-    creator: { '@type': 'Person', name: 'Talal Jaber', url: SITE_URL },
-    keywords: project.technologies.join(', '),
-    ...(project.repo ? { codeRepository: project.repo } : {}),
-  }
-}
-
-let written = 0
-
-for (const route of routes) {
-  let html = template
-
-  html = html.replace(/<title>[^<]*<\/title>/i, `<title>${esc(route.title)}</title>`)
-  html = replaceAttr(html, 'name="title"', 'content', route.title)
-  html = replaceAttr(html, 'name="description"', 'content', route.description)
-  html = replaceAttr(html, 'rel="canonical"', 'href', `${SITE_URL}${route.path}`)
-
-  html = replaceAttr(html, 'property="og:title"', 'content', route.title)
-  html = replaceAttr(html, 'property="og:description"', 'content', route.description)
-  html = replaceAttr(html, 'property="og:url"', 'content', `${SITE_URL}${route.path}`)
-  html = replaceAttr(html, 'property="og:image"', 'content', OG_IMAGE)
-
-  html = replaceAttr(html, 'property="twitter:title"', 'content', route.title)
-  html = replaceAttr(html, 'property="twitter:description"', 'content', route.description)
-  html = replaceAttr(html, 'property="twitter:url"', 'content', `${SITE_URL}${route.path}`)
-  html = replaceAttr(html, 'property="twitter:image"', 'content', OG_IMAGE)
-
-  // A project page describes a work, not the site as a whole.
-  const project = projects.find((p) => `/projects/${p.id}` === route.path)
-  if (project) {
-    html = html.replace(
-      '</head>',
-      `  <script type="application/ld+json">\n${JSON.stringify(projectJsonLd(project), null, 2)}\n    </script>\n  </head>`,
-    )
-  }
-
-  const out = route.path === '/' ? join(dist, 'index.html') : join(dist, route.path, 'index.html')
-  mkdirSync(dirname(out), { recursive: true })
-  writeFileSync(out, html)
-  written += 1
-}
-
-/* ------------------------------------------------------------ sitemap.xml */
-
-const today = new Date().toISOString().slice(0, 10)
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
-  .map(
-    (route) => `  <url>
-    <loc>${SITE_URL}${route.path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${route.path === '/' ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${route.path === '/' ? '1.0' : '0.7'}</priority>
-  </url>`,
-  )
-  .join('\n')}
-</urlset>
-`
-
-writeFileSync(join(dist, 'sitemap.xml'), sitemap)
-
-/* ------------------------------------------------------------- robots.txt */
+/* ------------------------------------------------------------------ sitemap.xml */
 
 writeFileSync(
-  join(dist, 'robots.txt'),
-  `User-agent: *
-Allow: /
-
-Sitemap: ${SITE_URL}/sitemap.xml
+  file('sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((path) => `  <url><loc>${absoluteUrl(path)}</loc><lastmod>${LAST_UPDATED}</lastmod></url>`).join('\n')}
+</urlset>
 `,
 )
 
-console.log(`SEO: ${written} routes prerendered, sitemap.xml + robots.txt written`)
+/* ------------------------------------------------------------------- robots.txt */
+
+// `*` already allows these. They are named so the choice to welcome AI search and assistants is explicit.
+const AI_CRAWLERS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
+  'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent',
+]
+
+writeFileSync(
+  file('robots.txt'),
+  `User-agent: *
+Allow: /
+
+${AI_CRAWLERS.map((agent) => `User-agent: ${agent}`).join('\n')}
+Allow: /
+
+Sitemap: ${absoluteUrl('/sitemap.xml')}
+`,
+)
+
+/* --------------------------------------------------------------------- llms.txt */
+
+const link = (path, note) => `- [${pageInfo(path).name}](${absoluteUrl(path)}): ${note}`
+const sentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`)
+
+writeFileSync(
+  file('llms.txt'),
+  `# Talal Jaber
+
+> ${pageInfo('/').description}
+
+## Roles
+
+${experience.map((job) => `- ${job.org}, ${job.role} (${job.period}): ${sentence(job.summary ?? job.points[0])}`).join('\n')}
+
+## Projects
+
+${projects.map((project) => link(`/projects/${project.id}`, `${sentence(project.shortDescription)}${project.highlight ? ` ${sentence(project.highlight)}` : ''}`)).join('\n')}
+
+## Recognition
+
+${achievements.filter((item) => item.featured).map((item) => `- ${item.title}${item.title.includes(item.year) ? '' : ` (${item.year})`}: ${sentence(item.description)}`).join('\n')}
+
+## Pages
+
+${['/about', '/projects', '/awards', '/services'].map((path) => link(path, pageInfo(path).description)).join('\n')}
+
+## Contact
+
+- Email: ${siteConfig.contact.email}
+- GitHub: ${siteConfig.socials.github}
+- LinkedIn: ${siteConfig.socials.linkedin}
+- CV (PDF): ${absoluteUrl(siteConfig.cv)}
+`,
+)
+
+console.log(`Checked ${paths.length} pages; wrote 404.html, sitemap.xml, robots.txt and llms.txt to dist/client`)

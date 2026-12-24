@@ -1,28 +1,24 @@
-# Talal Jaber — Portfolio
+# Talal Jaber: portfolio
 
-Personal portfolio for Talal Jaber, Computer Engineering student at GJU and Founder/CTO of DineLink. Built with React, Vite, and Tailwind CSS. Deployed on Netlify.
+The personal site of Talal Jaber, AI engineer and software engineer. React 19 and React Router (framework mode), prerendered to static HTML and hosted on Netlify. The home page scene is three.js, loaded after the text.
 
-## Pages
-
-- **Home** — Bio, experience, skills, and education
-- **Projects** — 9+ full-stack, ML, and IoT projects
-- **Achievements** — Awards, competitions, and recognitions
-- **Services** — Freelance services with pricing
-- **Contact** — WhatsApp, email, and phone
-
-## Stack
-
-React · Vite · Tailwind CSS · Framer Motion · React Router · Netlify
-
-## Dev
+## Commands
 
 ```bash
 npm install
-npm run dev
+npm run dev                # development server
+npm run build              # static site in dist/client
+npm run preview -- 4173    # serve the build the way Netlify does
+npm run lint
 ```
 
-## Build
+## Where things are
 
-```bash
-npm run build
-```
+- `src/content/`: all text and facts (projects, experience, awards, services, contact)
+- `src/lib/seo.js`: titles, descriptions and structured data for every page
+- `src/theme/palettes.js`: every colour, for the page and the 3D scene. Visitors switch between them in the header; `DEFAULT_TONE` is the first one shown
+- `src/story/`: the home page story and its scene
+- `src/routes/`, `src/components/`: pages and their parts
+- `scripts/seo.mjs`: runs after the build; writes `404.html`, `sitemap.xml`, `robots.txt` and `llms.txt`
+
+URLs have no trailing slash. When the text changes, update `LAST_UPDATED` in `src/lib/seo.js`.

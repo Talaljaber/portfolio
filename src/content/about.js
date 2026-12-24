@@ -1,32 +1,17 @@
-// Narrative content moved verbatim from the previous About route.
+// First-person bio. Every claim here is on the CV or on the page it links to.
 
-export const journeyParagraphs = [
-  'My journey began with curiosity about how things work on the web. Today, I specialize in creating comprehensive digital solutions that combine beautiful user interfaces with robust backend systems. I’m particularly passionate about restaurant technology and AI integration, as demonstrated by my award-winning DineLink platform.',
-  'When I’m not coding, you’ll find me exploring new technologies, contributing to open-source projects, or mentoring aspiring developers. I believe in continuous learning and sharing knowledge with the community.',
+export const aboutIntro =
+  'I turn customers’ pain into working solutions.'
+
+export const aboutParagraphs = [
+  'I build AI systems from end to end: LLM applications that answer from real sources, language tools for Arabic and English, the guardrails around them, and the web products people see.',
+  'I work with people who don’t write code: restaurant owners, barbers, accountants and a dentist. Since February 2025 I’ve also delivered 9+ production web apps for clients, and I still support one of them, MedModelle, in production.',
 ]
 
-export const values = [
-  {
-    title: 'Clean Code',
-    description:
-      'I believe in writing maintainable, scalable code that follows best practices and industry standards.',
-  },
-  {
-    title: 'User-Centric',
-    description:
-      'Every project starts with understanding the user needs and creating solutions that provide real value.',
-  },
-  {
-    title: 'Innovation',
-    description:
-      'I stay current with emerging technologies and love experimenting with new tools and frameworks.',
-  },
-  {
-    title: 'Results-Driven',
-    description:
-      'Focus on delivering measurable outcomes and business value through technology solutions.',
-  },
+export const workingSteps = [
+  { title: 'I ask first', text: 'I interviewed 15+ restaurant owners for DineLink.' },
+  { title: 'I give you the benefit, not the feature', text: 'Barbers don’t need a booking system. They need the phone to stop ringing.' },
+  { title: 'I write a spec anyone can check', text: 'The problem, what you gain, and how we know it’s done.' },
+  { title: 'I measure the model', text: 'CampusPulse was scored on 144 requests it had never seen.' },
+  { title: 'I let it say no', text: 'Onboarding Academy declines when the company’s sources don’t cover a question.' },
 ]
-
-export const valuesIntro =
-  'The principles that guide my work and shape how I approach every project'

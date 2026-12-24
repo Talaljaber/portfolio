@@ -1,17 +1,12 @@
 {
-  "name": "Talal Jaber — Engineer",
+  "name": "Talal Jaber, AI engineer and software engineer",
   "short_name": "Talal Jaber",
-  "description": "Software engineering, AI systems, and scalable web experiences.",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#05060a",
-  "theme_color": "#05060a",
+  "display": "browser",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
   "icons": [
-    {
-      "src": "/portfolio.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
   ]
 }

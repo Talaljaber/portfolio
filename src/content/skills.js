@@ -1,71 +1,33 @@
-// Skills, narrowed to what a software engineering role actually asks for.
-// The previous taxonomy carried ~90 entries across three tiers, including
-// process vocabulary ("MVP scoping", "requirement analysis") that read as
-// padding next to the concrete technologies. Nothing invented was added.
-
 export const skillGroups = [
   {
-    id: 'languages',
-    label: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL', 'C', 'C++'],
+    id: 'ai',
+    label: 'AI and LLM engineering',
+    text: 'RAG and hybrid retrieval, LLM agents and tool use, MCP servers, cost-aware model routing, prompt-injection guards, grounded generation with citations, LLM evaluation.',
   },
   {
-    id: 'frontend',
-    label: 'Frontend',
-    items: ['React', 'Next.js', 'React Native', 'Tailwind CSS', 'Responsive web development'],
+    id: 'ml',
+    label: 'Machine learning and NLP',
+    text: 'scikit-learn, Hugging Face, ONNX Runtime, CTranslate2, ensembles, conformal prediction, calibration, Arabic and Arabizi NLP, signal processing, MediaPipe, OpenCV.',
   },
   {
-    id: 'backend',
-    label: 'Backend',
-    items: ['Node.js', 'NestJS', 'FastAPI', 'Next.js API routes', 'REST APIs'],
+    id: 'fullstack',
+    label: 'Backend and full-stack',
+    text: 'FastAPI, Node.js, NestJS, Next.js, React, PostgreSQL, pgvector, Supabase, REST APIs, auth, real-time dashboards.',
   },
   {
-    id: 'databases',
-    label: 'Databases',
-    items: ['PostgreSQL', 'MySQL', 'Supabase', 'Relational data modelling'],
+    id: 'devops',
+    label: 'DevOps and tooling',
+    text: 'Git, GitHub Actions, Docker, Linux, Netlify, Render, AWS, and publishing to npm, the VS Code Marketplace and Open VSX.',
   },
   {
-    id: 'engineering',
-    label: 'Software Engineering',
-    items: [
-      'Object-Oriented Programming',
-      'Data Structures',
-      'Algorithms',
-      'Clean code',
-      'Modular architecture',
-      'Software design patterns',
-      'System design',
-      'API design',
-      'Database design',
-      'Testing',
-      'Debugging',
-      'Authentication',
-      'Authorization',
-      'Input validation',
-    ],
-  },
-  {
-    id: 'tooling',
-    label: 'Tools & Deployment',
-    items: ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'AWS', 'Netlify', 'Linux'],
-  },
-  {
-    id: 'additional',
-    label: 'Additional',
-    items: [
-      'VS Code Extension API',
-      'CLI development',
-      'Static analysis',
-      'OpenCV',
-      'MediaPipe',
-      'SVM classification',
-      'Signal processing',
-    ],
+    id: 'programming',
+    label: 'Programming languages',
+    text: 'Python, TypeScript, JavaScript, SQL, Java, C, C++.',
   },
 ]
 
 export const languages = [
-  { name: 'Arabic', level: 'Native' },
-  { name: 'English', level: 'Fluent, C1 certified' },
+  { name: 'Arabic', level: 'native' },
+  { name: 'English', level: 'C1, certified' },
   { name: 'German', level: 'B1' },
 ]

@@ -1,0 +1,22 @@
+.tones {
+  display: flex; align-items: center; gap: 7px; margin: 0; padding: 5px 8px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+}
+.tones legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tones label { display: block; line-height: 0; }
+
+.tones input, .tone-next {
+  appearance: none; flex: none; padding: 0; width: 22px; height: 22px; margin: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 50% 50%, var(--b) 0 32%, var(--a) 36%);
+  transition: transform .15s, box-shadow .15s;
+}
+.tones input:hover, .tone-next:hover { transform: scale(1.12); }
+.tones input:checked { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink); }
+.tones input:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 50%; }
+.tone-next { display: none; position: relative; }
+.tone-next::after { content: ""; position: absolute; inset: -11px; }
+@media (max-width: 760px) {
+  .tones { display: none; }
+  .tone-next { display: block; width: 26px; height: 26px; }
+}
