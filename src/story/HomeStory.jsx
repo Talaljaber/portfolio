@@ -98,7 +98,7 @@ export default function HomeStory() {
         <section className="step top">
           <div className="step-in">
             <h1>I turn customers’ pain into working solutions.</h1>
-            <p className="lede"><b>I give you the benefit, not the feature.</b> <span>AI engineer, software engineer and founder. Pick a person and follow their problem down the page.</span></p>
+            <p className="lede"><b>I give you the benefit, not the feature.</b> <span>I’m Talal Jaber, an AI engineer, software engineer and founder in Amman, Jordan. Pick a person and follow their problem down the page.</span></p>
             <Console sample={sample} onPick={play} canPause={canPause} paused={paused} onPause={togglePause} />
             {/* Only where the window is tall enough; the header has the CV at every size. */}
             <div className="hint"><span>Scroll to follow it</span> <a href={siteConfig.cv} download>Download CV</a></div>

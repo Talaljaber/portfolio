@@ -17,7 +17,7 @@ const PAGES = {
     name: 'Home',
     title: 'Talal Jaber: AI Engineer, Software Engineer, Founder',
     description:
-      'Talal Jaber is an AI and software engineer in Amman, Jordan: software engineer at Activepieces, founder of DineLink and VibeSafe, winner of AI Quest 2026 and Falling Walls Lab Jordan 2025.',
+      'Talal Jaber is an AI and software engineer in Amman, Jordan. Works at Activepieces, founded DineLink and VibeSafe, won Falling Walls Lab Jordan 2025.',
   },
   '/about': {
     name: 'About',
@@ -34,7 +34,7 @@ const PAGES = {
     name: 'Awards',
     title: 'Awards, Talks and Press | Talal Jaber',
     description:
-      '1st place at “Fix My Campus!” (AI Quest 2026) and Falling Walls Lab Jordan 2025, youngest finalist in Berlin, and 5th place at the Rally Fintech Hackathon with Eltizamati.',
+      'Talal Jaber’s awards: 1st place at Falling Walls Lab Jordan 2025 and AI Quest 2026, youngest finalist in Berlin, and 5th at the Rally Fintech Hackathon.',
   },
   '/services': {
     name: 'Services',
@@ -123,7 +123,8 @@ const person = {
     'Application security scanning',
   ],
   knowsLanguage: ['ar', 'en', 'de'],
-  sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin],
+  // Pages about the same person, so search engines can tell this Talal Jaber from the others.
+  sameAs: [siteConfig.socials.github, siteConfig.socials.linkedin, siteConfig.socials.fallingWalls],
 }
 
 const website = {
@@ -269,6 +270,8 @@ export function pageMeta(pathname, extra = {}) {
     { name: 'description', content: description },
     { name: 'robots', content: 'index, follow, max-image-preview:large' },
     { tagName: 'link', rel: 'canonical', href: url },
+    // Proves to Google Search Console who owns the site. Keep it: Google checks again from time to time.
+    ...(path === '/' ? [{ name: 'google-site-verification', content: 'CYlTzPT9psIMsNrOYmLPnLD2GxmMRHIDCb5C1nTnRIw' }] : []),
     { property: 'og:type', content: path === '/' || path === '/about' ? 'profile' : 'website' },
     { property: 'og:site_name', content: 'Talal Jaber' },
     { property: 'og:locale', content: 'en_US' },

@@ -16,14 +16,12 @@ export const siteConfig = {
   socials: {
     github: 'https://github.com/talaljaber',
     linkedin: 'https://linkedin.com/in/talal-jaber1',
+    fallingWalls: 'https://falling-walls.com/foundation/people/talal-jaber',
     email: 'mailto:talalhjaber@gmail.com',
     whatsapp: 'https://wa.me/962790489125',
   },
 
   seo: {
-    title: 'Talal Jaber: AI Engineer, Software Engineer, Founder',
-    description:
-      'Talal Jaber is an AI and software engineer in Amman, Jordan: software engineer at Activepieces, founder of DineLink and VibeSafe, winner of AI Quest 2026 and Falling Walls Lab Jordan 2025.',
     url: 'https://talalportfolio.netlify.app',
     image: '/images/og-image.png',
   },
