@@ -12,6 +12,8 @@ const LAYERS = 3, ROWS = 11, COLS = 7, PITCH = 0.17, LGAP = 0.56;
 const NET = [3, 5, 5, 6], HOP = 0.42;
 const X = { talk: -9.4, spec: -6.6, net: -3.2, guard: 0.2, sec: 2.9, use: 7.0 };
 const HALF_H = 2.75;
+// what the phone camera looks at in each step
+const CLOSE_X = [X.talk + 0.6, X.spec, X.net, X.guard, X.sec, X.use], CLOSE = 1.9, CLOSE_CLOUD = 2.9;
 
 // `root` is the story element. React owns its text; the scene owns the canvas, everything inside .fx,
 // and the `on` / `gone` classes on the current request's words and log rows.
@@ -20,7 +22,8 @@ const HALF_H = 2.75;
 //   onSample(i)  -> must render sample i synchronously, the scene then reads its words from the DOM
 //   onStage(i)   -> the step the point is in
 //   onPoint(x,y) -> where the landed point is on screen, so the page can carry it on
-export function mountStory({ root, palette, still = false, getScrub, getJourney, onSample, onStage, onPoint, onLost }) {
+//   compact      -> phones: one step at a time, close up and slower, always playing by itself
+export function mountStory({ root, palette, still = false, compact = false, getScrub, getJourney, onSample, onStage, onPoint, onLost }) {
   const host = root.querySelector('.gl');
   const safeEl = root.querySelector('.safe');
   const fx = root.querySelector('.fx');
@@ -434,7 +437,8 @@ export function mountStory({ root, palette, still = false, getScrub, getJourney,
       tauS = damp(tauS, want, 7, dt);
       tau = still ? r.poses[sc.i] : tauS;
     } else {
-      if (!paused) r.tau += dt;
+      // on phones the steps between talking and landing last long enough to read their line
+      if (!paused) r.tau += dt * (compact && r.tau > r.tEmit && r.tau < r.tLand ? 0.55 : 1);
       tau = still ? r.end - 0.2 : r.tau;
     }
     const accent = col.signal;
@@ -479,17 +483,20 @@ export function mountStory({ root, palette, still = false, getScrub, getJourney,
     arrive = damp(arrive, 1, 3, dt);
     vis *= arrive * (1 - (sc?.leave ?? 0));
 
+    const now = tau < r.tEmit ? 0 : tau < r.tNetIn - 0.25 ? 1 : tau < r.tNetOut + 0.3 ? 2 : (s.declined || tau < r.tGuardDone + 0.3) ? 3 : tau < r.tSecDone + 0.5 ? 4 : 5;
+
     // ---- camera follows --------------------------------------------------
     if (frameBox.stacked) readSafe();                // it slides as the text above it changes height
     const { safe, stacked } = frameBox;
     // a tall phone screen has room to come closer to one step at a time; the cloud at the end needs the full width
-    const wantW = stacked ? lerp(frameBox.nearW, frameBox.halfW, smooth(X.sec, X.use, camX)) : frameBox.halfW;
+    const wantW = compact ? (now === 5 ? CLOSE_CLOUD : CLOSE) : stacked ? lerp(frameBox.nearW, frameBox.halfW, smooth(X.sec, X.use, camX)) : frameBox.halfW;
     view = still || !view ? wantW : damp(view, wantW, 3.2, dt);
-    const halfW = stacked ? view : wantW;
+    const halfW = compact || stacked ? view : wantW;
+    const halfH = compact ? lerp(1.55, 2.7, ramp(CLOSE, CLOSE_CLOUD, view)) : stacked ? Math.min(HALF_H, halfW * 1.25) : HALF_H;
     const px = pointer.inside ? pointer.x : 0, py = pointer.inside ? pointer.y : 0;
-    const overview = still && !sc && !stacked;       // the still top of the page shows the whole path at once
+    const overview = still && !sc && !stacked && !compact;       // the still top of the page shows the whole path at once
     const minF = X.talk + halfW - 1.75, maxF = X.use + 2.8 - halfW;
-    const wantF = tau < r.tEmit ? minF : clamp(camX + halfW * (stacked ? 0.02 : 0.3), minF, maxF);
+    const wantF = compact ? CLOSE_X[now] : tau < r.tEmit ? minF : clamp(camX + halfW * (stacked ? 0.02 : 0.3), minF, maxF);
     if (still) {
       focus = overview ? (X.talk - 1.5 + X.use + 2.75) / 2 : wantF;
       yaw = -0.5; pitch = 0.2;
@@ -501,7 +508,7 @@ export function mountStory({ root, palette, still = false, getScrub, getJourney,
     setWide(overview || frameBox.wide);
     origin.set(focus, -0.1, 0);
     dir.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-    framePerspective(camera, size, safe, overview ? 10.9 : halfW, stacked ? Math.min(HALF_H, halfW * 1.25) : HALF_H, origin, dir);
+    framePerspective(camera, size, safe, overview ? 10.9 : halfW, halfH, origin, dir);
 
     // ---- words fly to the people who said them ---------------------------
     const hostRect = !still && flying.length && tau < r.tEmit ? host.getBoundingClientRect() : null;
@@ -703,7 +710,6 @@ export function mountStory({ root, palette, still = false, getScrub, getJourney,
 
     r.lines.forEach(([at, row]) => row && row.classList.toggle('on', tau >= at));
 
-    const now = tau < r.tEmit ? 0 : tau < r.tNetIn - 0.25 ? 1 : tau < r.tNetOut + 0.3 ? 2 : (s.declined || tau < r.tGuardDone + 0.3) ? 3 : tau < r.tSecDone + 0.5 ? 4 : 5;
     if (now !== shown.stage) {
       shown.stage = now;
       onStage(now);
@@ -728,6 +734,15 @@ export function mountStory({ root, palette, still = false, getScrub, getJourney,
   return {
     setTheme(th) { setTheme(th); st.wake(); },
     play(i) { paused = false; startRun(i); st.wake(); },
+    // start the current run again from step i
+    seek(i) {
+      if (!run || run.scrub) return;
+      if (run.s.declined && i > 3) startRun(0);
+      paused = false;
+      run.tau = i ? run.ranges[i][0] + 0.02 : 0;
+      run.fresh = true;
+      st.wake();
+    },
     setPaused(on) { paused = on; st.wake(); },
     refit() { st.fit(); st.wake(); },
     wake: st.wake,

@@ -50,7 +50,7 @@ main:focus, main [tabindex="-1"]:focus { outline: none; }
 .cv-button:hover { color: var(--accent); background: var(--bg); }
 .bar .menu-button { display: none; }
 /* the nav is a popover so that phones get a panel that works without JavaScript; from 721px it is a plain row */
-.site-nav { display: block; position: static; inset: auto; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
+.site-nav { display: flex; align-items: center; gap: inherit; position: static; inset: auto; width: auto; height: auto; margin: 0 0 0 auto; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
 .site-nav ul { display: flex; gap: clamp(14px, 1.8vw, 26px); }
 .site-nav a { display: block; padding: 8px 0; font-size: 14px; line-height: 1.3; color: var(--dim); text-decoration: none; transition: color .2s; }
 .site-nav a:hover { color: var(--ink); }
@@ -61,6 +61,7 @@ main:focus, main [tabindex="-1"]:focus { outline: none; }
   .cv-button { display: grid; place-items: center; min-height: 40px; padding-inline: 16px; }
   .brand { padding-block: 10px; }
   .site-nav { position: fixed; inset: 64px var(--gutter) auto; margin: 0; padding: 6px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+  .site-nav { display: block; }
   .site-nav:not(:popover-open) { display: none; }
   .site-nav ul { display: block; }
   .site-nav li + li { border-top: 1px solid var(--line); }

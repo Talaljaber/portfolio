@@ -41,8 +41,8 @@ export default function SiteHeader() {
             <li key={to} className="menu-only"><Link to={to} onClick={close}>{label}</Link></li>
           ))}
         </ul>
+        <ToneSwitcher />
       </nav>
-      <ToneSwitcher />
       <a className="cv-button" href={siteConfig.cv} download aria-label="Download CV (PDF)">CV</a>
     </header>
   )

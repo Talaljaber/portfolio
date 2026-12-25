@@ -22,10 +22,11 @@ function Console({ sample, onPick, canPause, paused, onPause }) {
   return (
     <div className="console">
       <div className="console-head">
-        <span className="console-label">Example request from</span>
+        <span className="console-label">Example request<span> from</span><b>: {current.chip.toLowerCase()}</b></span>
         {canPause && (
           <button type="button" className="pause" onClick={onPause} aria-label={paused ? 'Play the animation' : 'Pause the animation'}>
             <svg viewBox="0 0 10 10" aria-hidden="true"><path d={paused ? 'M2 1l7 4-7 4z' : 'M2 1h2v8H2zM6 1h2v8H6z'} /></svg>
+            {paused && <span>Play</span>}
           </button>
         )}
         <div className="chips" ref={chipsRef} role="group" aria-label="Who is asking">
@@ -75,12 +76,15 @@ function Chapter({ index, chapter: { step, title, body, stats } }) {
 export default function HomeStory() {
   const rootRef = useRef(null)
   const [sample, setSample] = useState(0)
-  const { status, stage, chapter, left, paused, canPause, play, togglePause } = useStoryScene(rootRef, setSample)
+  const { status, compact, stage, chapter, left, paused, canPause, play, togglePause, seek } = useStoryScene(rootRef, setSample)
 
   // A plain anchor, so it works before React does. The address keeps the step without adding history entries.
-  const goTo = (e, id) => {
+  const goTo = (e, i) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return
     e.preventDefault()
+    // on phones the story plays in place, so there is nowhere to scroll to
+    if (compact) return seek(i)
+    const id = `step-${i + 1}`
     window.history.replaceState(window.history.state, '', `#${id}`)
     scrollToElement(document.getElementById(id))
   }
@@ -108,14 +112,14 @@ export default function HomeStory() {
       </div>
       {/* Without scripts nothing fades the steps in and out, so they become an ordinary column. */}
       <noscript>
-        <style>{'.story .step{height:auto;margin:0}.story .step .step-in{position:relative;top:0;opacity:1!important;pointer-events:auto;min-height:0;padding-block:40px}.story .flow{padding-bottom:20px}.story .rail-pin{display:none}'}</style>
+        <style>{'.story .step{height:auto;margin:0}.story .step .step-in{position:relative;top:0;opacity:1!important;pointer-events:auto;min-height:0;padding-block:40px}.story .flow{padding-bottom:20px}.story .rail-pin{display:none}@media (max-width:599px),(max-height:480px){.story{height:auto;min-height:0;max-height:none}.story .flow{position:relative}.story .step+.step{position:relative;bottom:auto;height:auto}.story .body{display:block}}'}</style>
       </noscript>
 
       <nav className="rail-pin" aria-label="Steps" inert={left}>
         <ol className="rail">
           {CHAPTERS.map((c, i) => (
             <li key={c.step} className={i === stage ? 'on' : i < stage ? 'done' : undefined}>
-              <a href={`#step-${i + 1}`} onClick={(e) => goTo(e, `step-${i + 1}`)} aria-current={i === chapter ? 'step' : undefined}>
+              <a href={`#step-${i + 1}`} onClick={(e) => goTo(e, i)} aria-current={i === (compact ? stage : chapter) ? 'step' : undefined}>
                 <i>{pad(i)}</i> <b>{c.step}</b> <span>{c.rail}</span>
               </a>
             </li>

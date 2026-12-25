@@ -207,3 +207,9 @@
   .pg-dots .pg-dots-wide { display: none; }
   .pg-dots .pg-dots-narrow { display: block; max-width: 300px; }
 }
+/* phones: only what a visitor needs to choose a project; the next slide looking in already says "swipe" */
+@media (max-width: 599px) {
+  .pg-home { gap: 52px; padding-block: 40px 56px; }
+  .pg-work-steps, .pg-work-name .pg-meta { display: none; }
+  .pg-work-pic { margin-bottom: 6px; }
+}
