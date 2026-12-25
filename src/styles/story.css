@@ -72,10 +72,11 @@
 .story .console { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
 .story .console-head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; padding: 9px 10px 10px 14px; border-bottom: 1px solid var(--line); }
 .story .console-label { font: 500 10px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-.story .console-label b, .story .pause span { display: none; }
+.story .console-label b { display: none; }
 .story .pause { position: relative; width: 24px; height: 24px; display: grid; place-items: center; margin: -5px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--dim); cursor: pointer; }
 .story .pause::after { content: ""; position: absolute; inset: -10px; }
 .story .pause:hover { color: var(--ink); }
+.story .pause:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .story .pause svg { width: 9px; height: 9px; fill: currentColor; }
 .story .chips { grid-column: 1 / -1; display: flex; gap: 4px; flex-wrap: wrap; }
 .story .chips button {
@@ -217,14 +218,10 @@
   .story .lede span, .story .log, .story .chips, .story .hint, .story .body, .story .stats { display: none; }
 
   .story .console { margin-top: clamp(4px, 1.4svh, 14px); border: 0; border-radius: 0; background: none; overflow: visible; }
-  .story .console-head { padding: 0; border: 0; min-height: 28px; }
+  .story .console-head { padding: 0; border: 0; }
   .story .console-label { font: 400 14px/1.4 var(--display); letter-spacing: 0; text-transform: none; }
   .story .console-label span { display: none; }
   .story .console-label b { display: inline; font-weight: 500; }
-  .story .pause { display: flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 32px; height: 32px; margin: 0; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
-  .story .pause:has(span) { padding: 0 14px; color: var(--on-accent); background: var(--accent); }
-  .story .pause span { display: inline; font-size: 14px; line-height: 1; }
-  .story .pause::after { inset: -6px; }
   .story .req { min-height: 56px; padding: 2px 0 0; }
   .story .words, .story .tok { font-size: 1.15rem; line-height: 1.35; }
   .story .words .gone { opacity: .5; }

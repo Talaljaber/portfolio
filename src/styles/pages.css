@@ -207,8 +207,16 @@
   .pg-dots .pg-dots-wide { display: none; }
   .pg-dots .pg-dots-narrow { display: block; max-width: 300px; }
 }
-/* phones: only what a visitor needs to choose a project; the next slide looking in already says "swipe" */
+/* phones get less to read: `pg-long` is left out there and `pg-brief` is its short version */
+.pg .pg-brief, .pg-home .pg-brief { display: none; }
 @media (max-width: 599px) {
+  .pg .pg-long, .pg-home .pg-long, .pg-work-value { display: none; }
+  .pg .pg-brief, .pg-home .pg-brief { display: block; }
+  .pg-lines > .pg-win { padding: 12px 0; }
+  .pg-lines > .pg-role { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding: 12px 0; }
+  .pg-role > .pg-dim { grid-column: 1 / -1; }
+  .pg-home .pg-buttons { display: none; }
+  .pg-work-link, .pg-work-value + .pg-work-link { grid-column: 1; }
   .pg-home { gap: 52px; padding-block: 40px 56px; }
   .pg-work-steps, .pg-work-name .pg-meta { display: none; }
   .pg-work-pic { margin-bottom: 6px; }

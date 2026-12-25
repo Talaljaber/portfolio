@@ -7,10 +7,10 @@ export default function AwardRows({ items }) {
     <ul className="pg-rows">
       {items.map(({ id, year, title, description, project, link, linkLabel }) => (
         <li key={id} className="pg-row">
-          <span className="pg-meta">{year}</span>
+          <span className="pg-meta pg-long">{year}</span>
           <div>
             <h3 className="pg-row-title">{title}</h3>
-            <p className="pg-dim">{description}</p>
+            <p className="pg-dim pg-long">{description}</p>
           </div>
           {(project || link) && (
             <p className="pg-row-links">

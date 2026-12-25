@@ -28,10 +28,10 @@ export function PageHead({ label, title, children }) {
   )
 }
 
-/** One ruled section: its label on the left, its content on the right. */
-export function Block({ id, label, children }) {
+/** One ruled section: its label on the left, its content on the right. `long` leaves it out on phones. */
+export function Block({ id, label, long = false, children }) {
   return (
-    <section className="pg-block" id={id} aria-labelledby={`${id}-label`}>
+    <section className={long ? 'pg-block pg-long' : 'pg-block'} id={id} aria-labelledby={`${id}-label`}>
       <h2 className="pg-label" id={`${id}-label`}>{label}</h2>
       <div className="pg-block-body">{children}</div>
     </section>
@@ -44,14 +44,14 @@ export function ProjectRows({ projects, headingLevel: Heading = 'h3' }) {
     <ul className="pg-rows">
       {projects.map((project) => (
         <li key={project.id} className="pg-row pg-row-link">
-          <span className="pg-meta">{project.year}</span>
+          <span className="pg-meta pg-long">{project.year}</span>
           <div>
             <Heading className="pg-row-title">
               <Link to={`/projects/${project.id}`}>{project.name}</Link>
             </Heading>
             <p className="pg-dim">{project.shortDescription}.</p>
           </div>
-          <span>{project.highlight ?? project.role}</span>
+          <span className="pg-long">{project.highlight ?? project.role}</span>
         </li>
       ))}
     </ul>

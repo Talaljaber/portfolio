@@ -17,7 +17,7 @@ export default function AboutPage() {
 
       <Block id="bio" label="In short">
         <div className="pg-prose">
-          {aboutParagraphs.map((text) => <p key={text}>{text}</p>)}
+          {aboutParagraphs.map((text, i) => <p key={text} className={i ? 'pg-long' : undefined}>{text}</p>)}
           <p>
             In 2025 I won Falling Walls Lab Jordan and represented the country in Berlin as the youngest finalist.{' '}
             <Link to="/awards">All awards</Link>
@@ -25,7 +25,7 @@ export default function AboutPage() {
         </div>
       </Block>
 
-      <Block id="how" label="How I work">
+      <Block id="how" label="How I work" long>
         <ol className="pg-rows">
           {workingSteps.map(({ title, text }) => (
             <li key={title} className="pg-row pg-row-half">
@@ -38,7 +38,7 @@ export default function AboutPage() {
 
       <Block id="experience" label="Experience">
         <ul className="pg-rows">
-          {experience.map(({ id, org, role, period, context, points, link, project }) => (
+          {experience.map(({ id, org, role, period, context, points, brief, link, project }) => (
             <li key={id} className="pg-row pg-row-role">
               <span className="pg-meta">{period}</span>
               <div>
@@ -48,8 +48,9 @@ export default function AboutPage() {
                   {!project && !link && org}
                 </h3>
                 <p className="pg-dim">{role}</p>
-                {context && <p className="pg-context">{context}</p>}
-                <Tick items={points} />
+                {context && <p className="pg-context pg-long">{context}</p>}
+                <div className="pg-long"><Tick items={points} /></div>
+                <p className="pg-brief">{brief}</p>
               </div>
             </li>
           ))}

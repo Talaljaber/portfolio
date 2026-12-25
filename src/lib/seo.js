@@ -10,7 +10,7 @@ export const OG_IMAGE = `${SITE_URL}${siteConfig.seo.image}`
 const OG_ALT = 'Talal Jaber, AI engineer and software engineer in Amman, Jordan'
 
 // Date of the last content change. Update it when the text changes; the sitemap uses it.
-export const LAST_UPDATED = '2026-12-24'
+export const LAST_UPDATED = '2026-12-25'
 
 const PAGES = {
   '/': {

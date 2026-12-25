@@ -22,11 +22,11 @@ function Console({ sample, onPick, canPause, paused, onPause }) {
   return (
     <div className="console">
       <div className="console-head">
-        <span className="console-label">Example request<span> from</span><b>: {current.chip.toLowerCase()}</b></span>
+        <span className="console-label">Example<span> request from</span><b>: {current.chip.toLowerCase()}</b></span>
+        {/* out of sight until someone reaches it with the keyboard */}
         {canPause && (
           <button type="button" className="pause" onClick={onPause} aria-label={paused ? 'Play the animation' : 'Pause the animation'}>
             <svg viewBox="0 0 10 10" aria-hidden="true"><path d={paused ? 'M2 1l7 4-7 4z' : 'M2 1h2v8H2zM6 1h2v8H6z'} /></svg>
-            {paused && <span>Play</span>}
           </button>
         )}
         <div className="chips" ref={chipsRef} role="group" aria-label="Who is asking">

@@ -24,8 +24,8 @@ export default function ServicesPage() {
           <div className="pg-block-body">
             <p className="pg-text">{description}</p>
             <dl className="pg-defs">
-              <div><dt>Includes</dt><dd className="pg-dim">{includes.join('. ')}.</dd></div>
-              <div><dt>Built with</dt><dd className="pg-dim">{technologies.join(', ')}</dd></div>
+              <div className="pg-long"><dt>Includes</dt><dd className="pg-dim">{includes.join('. ')}.</dd></div>
+              <div className="pg-long"><dt>Built with</dt><dd className="pg-dim">{technologies.join(', ')}</dd></div>
               {projects.length > 0 && (
                 <div>
                   <dt>Similar work</dt>

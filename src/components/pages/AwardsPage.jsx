@@ -13,7 +13,7 @@ export default function AwardsPage() {
   return (
     <div className="pg">
       <PageHead label="Awards" title="Two first places, a final in Berlin and an accepted paper.">
-        <p className="pg-lede">Competitions, talks and press since 2025, with links to the projects behind them.</p>
+        <p className="pg-lede pg-long">Competitions, talks and press since 2025, with links to the projects behind them.</p>
       </PageHead>
       {groups.map(({ id, label }) => (
         <Block key={id} id={id} label={label}>

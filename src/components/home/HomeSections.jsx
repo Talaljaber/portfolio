@@ -19,27 +19,31 @@ function Stop({ id, stop = id, title, children }) {
   )
 }
 
-function Role({ org, role, period, summary, link, project }) {
+function Role({ org, role, period, summary, brief, link, project }) {
   return (
-    <li>
+    <li className="pg-role">
       <h3 className="pg-row-title">
         {project && <Link to={`/projects/${project}`}>{org}</Link>}
         {link && <ExternalLink href={link}>{org}</ExternalLink>}
         {!project && !link && org}
       </h3>
-      <p>{summary}</p>
-      <p className="pg-meta">{role}, <span className="pg-nowrap">{period}</span></p>
+      <p className="pg-long">{summary}</p>
+      <p className="pg-meta pg-long">{role}, <span className="pg-nowrap">{period}</span></p>
+      <p className="pg-brief pg-meta">{role.split(',')[0]}</p>
+      <p className="pg-brief pg-dim">{brief}</p>
     </li>
   )
 }
 
-function Win({ place, title, children }) {
+/** `brief` replaces the sentence on phones; without it the title says enough. */
+function Win({ place, title, brief, children }) {
   return (
     <li className="pg-win">
       <p className="pg-win-place">{place}</p>
       <div>
         <h3 className="pg-row-title">{title}</h3>
-        <p>{children}</p>
+        <p className="pg-long">{children}</p>
+        {brief && <p className="pg-brief pg-dim">{brief}</p>}
       </div>
     </li>
   )
@@ -50,7 +54,7 @@ export default function HomeSections() {
   return (
     <div className="pg-home">
       <Stop id="projects" title="Projects">
-        <p className="pg-text">I build with people who don’t write code: restaurant owners, barbers, accountants and a dentist.</p>
+        <p className="pg-text pg-long">I build with people who don’t write code: restaurant owners, barbers, accountants and a dentist.</p>
         <ProjectList />
         <p><Link to="/projects">All {projects.length} projects</Link></p>
       </Stop>
@@ -68,7 +72,7 @@ export default function HomeSections() {
             <Win place="1st" title="Falling Walls Lab Jordan, 2025">
               First of 50+ competitors, with DineLink. <ExternalLink href={LAB_NEWS}>TTi announcement</ExternalLink>
             </Win>
-            <Win place="Top 100" title="Falling Walls Global Finals, Berlin, 2025">
+            <Win place="Top 100" title="Falling Walls Global Finals, Berlin, 2025" brief="Youngest finalist, for Jordan">
               I represented Jordan as the youngest finalist, chosen from 2,750+ applicants.{' '}
               <ExternalLink href={BERLIN_PITCH}>Watch the pitch</ExternalLink>
             </Win>

@@ -42,9 +42,9 @@ const SKETCH_STEP = 3500  // ms per step on phones without WebGL
  */
 export function useStoryScene(rootRef, setSample) {
   const compact = useMedia(COMPACT)
-  // Nothing moves for visitors who ask for less motion (phones also ask while saving battery), until they press play.
-  const [asked, setAsked] = useState(false)
-  const still = useMedia(CALM) && !asked
+  // Nothing moves for visitors who ask for less motion. Phones also ask while saving battery, so there it plays anyway.
+  const calm = useMedia(CALM)
+  const still = calm && !compact
   const sceneRef = useRef(null)
   const journeyRef = useRef(DEFAULT_JOURNEY)
   const [status, setStatus] = useState('idle')
@@ -205,7 +205,7 @@ export function useStoryScene(rootRef, setSample) {
   }, [rootRef, setSample, still, compact])
 
   // Phones without WebGL: the drawing walks through the steps instead.
-  const sketching = compact && status === 'none' && !still
+  const sketching = compact && status === 'none'
   useEffect(() => {
     if (!sketching) return undefined
     const timer = setInterval(() => setSketchStep((i) => (i + 1) % CHAPTERS.length), SKETCH_STEP)
@@ -228,11 +228,10 @@ export function useStoryScene(rootRef, setSample) {
   }, [setSample])
 
   const togglePause = useCallback(() => {
-    if (still) { setAsked(true); return }
     const next = !paused
     setPaused(next)
     sceneRef.current?.setPaused(next)
-  }, [paused, still])
+  }, [paused])
 
   const seek = useCallback((i) => {
     setPaused(false)
@@ -242,8 +241,8 @@ export function useStoryScene(rootRef, setSample) {
 
   return {
     status, compact, chapter, left, play, togglePause, seek,
-    paused: paused || still,
-    canPause: status === 'live' || (asked && status === 'idle'),
+    paused,
+    canPause: status === 'live' && !still,
     stage: compact ? playing : status === 'live' ? stage : chapter,
   }
 }
